@@ -261,6 +261,7 @@ class Checksum_Plugin_Command extends Checksum_Base_Command {
 	 * @param string $message Message explaining the error.
 	 */
 	private function add_error( $plugin_name, $file, $message ) {
+		$error                = [];
 		$error['plugin_name'] = $plugin_name;
 		$error['file']        = $file;
 		$error['message']     = $message;
