@@ -294,6 +294,10 @@ class Checksum_Core_Command extends Checksum_Base_Command {
 		$start = $start + strlen( $var_name ) + 3;
 		$end   = strpos( $code, ';', $start );
 
+		if ( false === $end ) {
+			return null;
+		}
+
 		$value = substr( $code, $start, $end - $start );
 
 		return trim( $value, " '" );
