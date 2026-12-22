@@ -334,9 +334,9 @@ Feature: Validate checksums for WordPress install
     And a wp-includes/version.php file:
       """
       <?php
-      $wp_version = '6.8';
+      $wp_version = '6.8-long-release-name';
       """
-    And "'6.8';" replaced with "'6.8'" in the wp-includes/version.php file
+    And "'6.8-long-release-name';" replaced with "'6.8-long-release-name'" in the wp-includes/version.php file
 
     When I try `wp core verify-checksums`
     Then STDERR should be:
