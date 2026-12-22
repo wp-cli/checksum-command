@@ -328,3 +328,20 @@ Feature: Validate checksums for WordPress install
       Success: WordPress installation verifies against checksums.
       """
     And the return code should be 0
+
+  Scenario: Report an error when the WordPress version assignment is truncated
+    Given an empty directory
+    And a wp-includes/version.php file:
+      """
+      <?php
+      $wp_version = '6.8';
+      """
+    And "'6.8';" replaced with "'6.8'" in the wp-includes/version.php file
+
+    When I try `wp core verify-checksums`
+    Then STDERR should be:
+      """
+      Error: Could not determine WordPress version from wp-includes/version.php.
+      """
+    And STDOUT should be empty
+    And the return code should be 1

@@ -133,6 +133,10 @@ class Checksum_Core_Command extends Checksum_Base_Command {
 			$details    = self::get_wp_details();
 			$wp_version = $details['wp_version'];
 
+			if ( empty( $wp_version ) ) {
+				WP_CLI::error( 'Could not determine WordPress version from wp-includes/version.php.' );
+			}
+
 			if ( empty( $locale ) ) {
 				$locale = $details['wp_local_package'];
 			}
