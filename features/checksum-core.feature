@@ -131,7 +131,8 @@ Feature: Validate checksums for WordPress install
     Given a WP install
     And a wp-extra-file.php file:
       """
-      hello world
+      <?php
+      echo 'hello world';
       """
 
     When I try `wp core verify-checksums`
@@ -158,15 +159,18 @@ Feature: Validate checksums for WordPress install
       """
     And a extra-file.php file:
       """
-      hello world
+      <?php
+      echo 'hello world';
       """
     And a unknown-folder/unknown-file.php file:
       """
-      taco burrito
+      <?php
+      echo 'taco burrito';
       """
     And a wp-content/unknown-file.php file:
       """
-      foobar
+      <?php
+      echo 'foobar';
       """
 
     When I try `wp core verify-checksums --include-root`
@@ -234,7 +238,8 @@ Feature: Validate checksums for WordPress install
     And "WordPress" replaced with "PressWord" in the readme.html file
     And a wp-includes/some-filename.php file:
       """
-      sample content of some file
+      <?php
+      echo 'sample content of some file';
       """
 
     When I try `wp core verify-checksums --exclude='readme.html,wp-includes/some-filename.php'`
@@ -250,7 +255,8 @@ Feature: Validate checksums for WordPress install
     And "WordPress" replaced with "PressWord" in the readme.html file
     And a wp-includes/some-filename.php file:
       """
-      sample content of some file
+      <?php
+      echo 'sample content of some file';
       """
 
     When I try `wp core verify-checksums --exclude='wp-includes/some-filename.php'`
@@ -318,7 +324,8 @@ Feature: Validate checksums for WordPress install
     And "WordPress" replaced with "PressWord" in the readme.html file
     And a wp-includes/some-filename.php file:
       """
-      sample content of some file
+      <?php
+      echo 'sample content of some file';
       """
 
     When I try `wp core verify-checksums --exclude='readme.html, wp-includes/some-filename.php'`
