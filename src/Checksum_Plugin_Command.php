@@ -128,7 +128,9 @@ class Checksum_Plugin_Command extends Checksum_Base_Command {
 			}
 
 			if ( 'hello' === $plugin->name ) {
-				$this->verify_hello_dolly_from_core( $assoc_args );
+				if ( ! $this->verify_hello_dolly_from_core( $assoc_args ) ) {
+					++$skips;
+				}
 				continue;
 			}
 
@@ -230,6 +232,13 @@ class Checksum_Plugin_Command extends Checksum_Base_Command {
 		);
 	}
 
+	/**
+	 * Verifies the Hello Dolly plugin bundled with WordPress against the core checksums.
+	 *
+	 * @param array $assoc_args Associative arguments passed to the command.
+	 *
+	 * @return bool Whether the file could be checked. False if no checksum is available.
+	 */
 	private function verify_hello_dolly_from_core( $assoc_args ) {
 		$file       = 'hello.php';
 		$wp_version = get_bloginfo( 'version', 'display' );
@@ -240,17 +249,22 @@ class Checksum_Plugin_Command extends Checksum_Base_Command {
 		try {
 			$checksums = $wp_org_api->get_core_checksums( $wp_version, $locale );
 		} catch ( Exception $exception ) {
-			WP_CLI::error( $exception );
+			WP_CLI::warning( $exception->getMessage() );
+			$checksums = false;
 		}
 
+		// There are no checksums for development versions of WordPress, for example.
 		if ( ! is_array( $checksums ) || ! isset( $checksums['wp-content/plugins/hello.php'] ) ) {
-			WP_CLI::error( "Couldn't get hello.php checksum from WordPress.org." );
+			WP_CLI::warning( "Couldn't get hello.php checksum from WordPress.org, skipping." );
+			return false;
 		}
 
 		$md5_file = md5_file( $this->get_absolute_path( '/' ) . $file );
 		if ( $md5_file !== $checksums['wp-content/plugins/hello.php'] ) {
 			$this->add_error( 'hello', $file, 'Checksum does not match' );
 		}
+
+		return true;
 	}
 
 	/**
