@@ -172,6 +172,32 @@ Feature: Validate checksums for WordPress plugins
       "plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
       """
 
+  Scenario: Other plugins are still verified when there is no checksum for hello.php
+    Given a WP install
+    # The checksums of WordPress releases are cached.
+    And an empty cache
+    And I run `wp plugin install duplicate-post --version=3.2.1`
+    And "Duplicate Post" replaced with "Different Name" in the wp-content/plugins/duplicate-post/duplicate-post.php file
+    And that HTTP requests to https://api.wordpress.org/core/checksums/ will respond with:
+      """
+      HTTP/1.1 200
+      Content-Type: application/json
+
+      { "checksums": false }
+      """
+
+    When I try `wp plugin verify-checksums --all --format=json`
+    Then STDOUT should contain:
+      """
+      "plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+      """
+    And STDERR should contain:
+      """
+      Warning: Couldn't get hello.php checksum from WordPress.org, skipping.
+      """
+    And STDERR should match /Error: Only verified \d of \d plugins \(1 failed, \d skipped\)\./
+    And the return code should be 1
+
   Scenario: Plugin verification is skipped when the --exclude argument is included
     Given a WP install
 
