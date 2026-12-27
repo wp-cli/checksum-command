@@ -198,6 +198,29 @@ Feature: Validate checksums for WordPress plugins
     And STDERR should match /Error: Only verified \d of \d plugins \(1 failed, \d skipped\)\./
     And the return code should be 1
 
+    Given that HTTP requests to https://api.wordpress.org/core/checksums/ will respond with:
+      """
+      HTTP/1.1 404 Not Found
+      Content-Type: text/plain
+
+      Not Found
+      """
+
+    When I try `wp plugin verify-checksums --all --format=json`
+    Then STDOUT should contain:
+      """
+      "plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+      """
+    And STDERR should contain:
+      """
+      (HTTP code 404)
+      """
+    And STDERR should contain:
+      """
+      Warning: Couldn't get hello.php checksum from WordPress.org, skipping.
+      """
+    And the return code should be 1
+
   Scenario: Plugin verification is skipped when the --exclude argument is included
     Given a WP install
 
