@@ -1,6 +1,6 @@
 Feature: Validate checksums for WordPress install
 
-  @require-php-7.4
+  @require-php-7.4 @require-wp-stable
   Scenario: Verify core checksums
     Given a WP install
 
@@ -13,6 +13,7 @@ Feature: Validate checksums for WordPress install
       Success: WordPress installation verifies against checksums.
       """
 
+  @require-wp-stable
   Scenario: Core checksums don't verify
     Given a WP install
     And "WordPress" replaced with "Wordpress" in the readme.html file
@@ -35,6 +36,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 1
 
+  @require-wp-stable
   Scenario: Core checksums don't verify because wp-cli.yml is present
     Given a WP install
     And a wp-cli.yml file:
@@ -103,7 +105,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 0
 
-  @require-php-7.4
+  @require-php-7.4 @require-wp-stable
   Scenario: Verify core checksums with extra files
     Given a WP install
 
@@ -127,6 +129,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 0
 
+  @require-wp-stable
   Scenario: Verify core checksums when extra files prefixed with 'wp-' are included in WordPress root
     Given a WP install
     And a wp-extra-file.php file:
@@ -146,6 +149,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 0
 
+  @require-wp-stable
   Scenario: Verify core checksums when extra files are included in WordPress root and --include-root is passed
     Given a WP install
     And a .htaccess file:
@@ -219,6 +223,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 0
 
+  @require-wp-stable
   Scenario: Verify core checksums with a plugin that has wp-admin
     Given a WP install
     And a wp-content/plugins/akismet/wp-admin/extra-file.txt file:
@@ -233,6 +238,7 @@ Feature: Validate checksums for WordPress install
       """
     And STDERR should be empty
 
+  @require-wp-stable
   Scenario: Verify core checksums with excluded files
     Given a WP install
     And "WordPress" replaced with "PressWord" in the readme.html file
@@ -250,6 +256,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 0
 
+  @require-wp-stable
   Scenario: Verify core checksums with missing excluded file
     Given a WP install
     And "WordPress" replaced with "PressWord" in the readme.html file
@@ -267,6 +274,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 1
 
+  @require-wp-stable
   Scenario: Core checksums verify with format parameter
     Given a WP install
     And "WordPress" replaced with "Modified WordPress" in the wp-includes/functions.php file
@@ -319,6 +327,7 @@ Feature: Validate checksums for WordPress install
       """
     And the return code should be 0
 
+  @require-wp-stable
   Scenario: Verify core checksums with excluded files containing spaces
     Given a WP install
     And "WordPress" replaced with "PressWord" in the readme.html file
